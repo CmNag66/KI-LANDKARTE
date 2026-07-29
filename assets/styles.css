@@ -1,0 +1,143 @@
+:root{
+  --bg:#f6f4f0;
+  --card:#ffffff;
+  --text:#1c1f24;
+  --muted:#5f6b73;
+  --akzent:#d4116f;
+  --ergebnis:#b06d0d;
+  --linie:#e2ddd6;
+  --kopfzeile:#f0ece5;
+}
+
+*{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;
+  padding:24px 20px 8px;
+}
+
+.wrap{max-width:900px;margin:0 auto}
+
+.kopf{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.logo{height:40px;width:auto;display:block}
+h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+.firma{color:var(--akzent);font-weight:600;margin:2px 0 0}
+.intro{color:var(--muted);margin:14px 0 20px;max-width:60ch}
+
+.karte{
+  background:var(--card);
+  border:1px solid var(--linie);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:18px;
+}
+.hinweis-karte{color:var(--akzent);font-weight:600}
+
+h2{font-size:1.05rem;margin:0 0 12px}
+
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+
+textarea,input{
+  width:100%;
+  font:inherit;
+  color:var(--text);
+  background:#fff;
+  border:1px solid var(--linie);
+  border-radius:12px;
+  padding:10px 12px;
+}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{
+  outline:2px solid var(--akzent);
+  outline-offset:2px;
+}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.fehler{color:var(--akzent);font-size:.85rem;min-height:1.1em;display:block}
+
+.tabelle-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--linie);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  background:var(--kopfzeile);
+  color:var(--muted);
+  font-weight:600;
+  border-bottom:2px solid var(--linie);
+}
+td input{padding:6px 8px;border-radius:8px}
+td input.name{min-width:130px}
+td input.zahl{text-align:right;max-width:110px}
+tfoot td{font-weight:600}
+
+.knopf{
+  min-height:44px;
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid var(--akzent);
+  background:var(--akzent);
+  color:#fff;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+.knopf:hover{filter:brightness(1.06)}
+.knopf.zweit{background:#fff;color:var(--akzent)}
+.knopf.klein{
+  min-height:36px;
+  padding:4px 10px;
+  font-size:.85rem;
+  border-color:var(--linie);
+  background:#fff;
+  color:var(--muted);
+}
+.knopfreihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.ergebnis{
+  display:block;
+  font-size:2rem;
+  font-weight:700;
+  color:var(--ergebnis);
+  line-height:1.2;
+}
+.zwischen{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+.zwischen b{color:var(--text)}
+
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin:24px 0 20px}
+
+.nur-screenreader{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  body{padding:16px 12px 4px}
+  .ergebnis{font-size:1.6rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+@media print{
+  body{background:#fff;padding:0}
+  .knopf,.knopfreihe,.klein{display:none!important}
+  .karte{border:1px solid #bbb;break-inside:avoid}
+  .tabelle-scroll{overflow:visible}
+  table{min-width:0}
+  textarea{min-height:60px}
+  footer{margin-top:12px}
+}

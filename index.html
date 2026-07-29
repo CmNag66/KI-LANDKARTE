@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Token-Rechner · Synnous Consulting GmbH</title>
+<meta name="description" content="Schätze, wie viele Tokens Dein Prompt verbraucht und was er bei GPT, Claude oder Gemini pro Anfrage und pro Monat kostet.">
+<meta name="theme-color" content="#f6f4f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KI-Token-Rechner · Synnous Consulting GmbH">
+<meta property="og:description" content="Tokens schätzen, Modellpreise vergleichen, Monatskosten berechnen.">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="kopf">
+    <img class="logo" src="/assets/logo.png" alt="Synnous Consulting GmbH" width="185" height="40">
+    <div>
+      <h1>KI-Token-Rechner</h1>
+      <p class="firma">Synnous Consulting GmbH</p>
+    </div>
+  </header>
+
+  <p class="intro">
+    Schätz ab, wie viele Tokens Dein Text verbraucht und was er bei verschiedenen
+    Sprachmodellen pro Anfrage und pro Monat kostet.
+  </p>
+
+  <noscript>
+    <div class="karte hinweis-karte">
+      Für die Berechnung wird JavaScript benötigt. Bitte aktiviere es in Deinem Browser.
+    </div>
+  </noscript>
+
+  <main>
+    <section class="karte">
+      <h2>1 · Dein Eingabetext (Prompt)</h2>
+      <label for="text">Text einfügen — die Schätzung läuft sofort mit</label>
+      <textarea id="text" rows="6" spellcheck="false"></textarea>
+      <p class="zwischen" id="zaehlung" aria-live="polite"></p>
+    </section>
+
+    <section class="karte">
+      <h2>2 · Umfang der Nutzung</h2>
+      <div class="grid">
+        <div>
+          <label for="aus">Ausgabe-Tokens pro Antwort</label>
+          <input id="aus" type="number" min="0" step="10" value="500" inputmode="numeric"
+                 aria-describedby="fAus">
+          <span class="fehler" id="fAus" aria-live="polite"></span>
+        </div>
+        <div>
+          <label for="anf">Anfragen pro Monat</label>
+          <input id="anf" type="number" min="1" step="1" value="2000" inputmode="numeric"
+                 aria-describedby="fAnf">
+          <span class="fehler" id="fAnf" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="karte">
+      <h2>3 · Modelle und Preise (€ je 1 Mio. Tokens)</h2>
+      <div class="tabelle-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Modell</th>
+              <th scope="col">Eingabe</th>
+              <th scope="col">Ausgabe</th>
+              <th scope="col">€ / Anfrage</th>
+              <th scope="col">€ / Monat</th>
+              <th scope="col"><span class="nur-screenreader">Aktion</span></th>
+            </tr>
+          </thead>
+          <tbody id="zeilen"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Günstigstes Modell</td>
+              <td id="fussMin">–</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="knopfreihe">
+        <button class="knopf zweit" id="neu" type="button">+ Modell hinzufügen</button>
+        <button class="knopf klein" id="zuruecksetzen" type="button">Preise zurücksetzen</button>
+      </div>
+    </section>
+
+    <section class="karte">
+      <h2>Ergebnis</h2>
+      <output class="ergebnis" id="haupt" for="text aus anf">–</output>
+      <p class="zwischen" id="rechnung" aria-live="polite"></p>
+      <div class="knopfreihe">
+        <button class="knopf" id="csv" type="button">Als Excel speichern</button>
+        <button class="knopf zweit" id="kopieren" type="button">Ergebnis kopieren</button>
+        <button class="knopf zweit" id="drucken" type="button">Drucken</button>
+        <button class="knopf zweit" id="speichern" type="button">Speichern</button>
+      </div>
+      <span class="fehler" id="hinweis" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <footer>
+    Synnous Consulting GmbH · Die Preise sind Richtwerte und lassen sich in der Tabelle anpassen.
+  </footer>
+
+</div>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

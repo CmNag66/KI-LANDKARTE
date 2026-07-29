@@ -1,0 +1,19 @@
+# Vercel
+.vercel
+
+# Visual Studio / Python-Projektreste (gehören nicht zur Website)
+.vs/
+*.sln
+*.pyproj
+*.pyproj.user
+KILANDKARTE JULI/
+__pycache__/
+*.py[cod]
+
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node (falls später Tooling dazukommt)
+node_modules/
