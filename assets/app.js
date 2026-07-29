@@ -184,6 +184,7 @@
 
     var reihen = [];
     var min = null;
+    var minZeile = null;
 
     Array.prototype.forEach.call(elZeilen.children, function (tr, i) {
       var m = modelle[i];
@@ -191,6 +192,8 @@
       var pout = zahl(m.pout);
       var zelleAnfrage = tr.querySelector('.cAnfrage');
       var zelleMonat = tr.querySelector('.cMonat');
+
+      tr.classList.remove('guenstigste');
 
       if (!ok || !isFinite(pin) || !isFinite(pout) || pin < 0 || pout < 0) {
         zelleAnfrage.textContent = '–';
@@ -206,8 +209,10 @@
 
       var r = { name: m.name || 'Modell', pin: pin, pout: pout, a: proAnfrage, mo: proMonat };
       reihen.push(r);
-      if (!min || proMonat < min.mo) min = r;
+      if (!min || proMonat < min.mo) { min = r; minZeile = tr; }
     });
+
+    if (minZeile) minZeile.classList.add('guenstigste');
 
     if (!min) {
       elHaupt.textContent = '–';

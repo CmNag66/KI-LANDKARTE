@@ -1,12 +1,25 @@
+/* Farben und Maße von synnous.de übernommen.
+   Die Schriften kommen aus fonts.css — separat im HTML eingebunden,
+   damit sie parallel laden. */
 :root{
-  --bg:#f6f4f0;
-  --card:#ffffff;
-  --text:#1c1f24;
-  --muted:#5f6b73;
-  --akzent:#d4116f;
-  --ergebnis:#b06d0d;
-  --linie:#e2ddd6;
-  --kopfzeile:#f0ece5;
+  --navy:#05173D;        /* Überschriften */
+  --navy-tief:#012F42;   /* dunkler Kopfbalken */
+  --akzent:#0396C2;      /* Buttons, aktive Elemente */
+  --akzent-dunkel:#0170B9;
+  --akzent-hell:#F2FCFE; /* Text auf Akzentflächen */
+  --tint:#E9F5FA;        /* helle Akzentfläche */
+  --text:#4B4F58;
+  --muted:#69727D;
+  --bg:#F9FAFA;
+  --card:#FFFFFF;
+  --linie:#DDE5EA;
+
+  --schrift:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --schrift-titel:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+
+  --radius:12px;
+  --radius-knopf:8px;
+  --schatten:0 2px 14px rgba(5,23,61,.06);
 }
 
 *{box-sizing:border-box}
@@ -17,31 +30,96 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  line-height:1.5;
-  padding:24px 20px 8px;
+  font-family:var(--schrift);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
 }
 
-.wrap{max-width:900px;margin:0 auto}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
 
-.kopf{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-.logo{height:40px;width:auto;display:block}
-h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
-.firma{color:var(--akzent);font-weight:600;margin:2px 0 0}
-.intro{color:var(--muted);margin:14px 0 20px;max-width:60ch}
+/* ---------- Kopfbereich ---------- */
+
+.balken{
+  background:var(--navy-tief);
+  color:rgba(255,255,255,.82);
+  font-size:.82rem;
+  padding:9px 0;
+}
+.balken .wrap{
+  display:flex;
+  gap:8px 22px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.balken a{color:inherit;text-decoration:none}
+.balken a:hover{color:#fff;text-decoration:underline}
+
+.kopf{
+  background:var(--card);
+  border-bottom:1px solid var(--linie);
+  padding:18px 0;
+}
+.kopf .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{height:56px;width:auto;display:block}
+
+.titel{
+  font-family:var(--schrift-titel);
+  font-size:1.7rem;
+  font-weight:600;
+  color:var(--navy);
+  margin:0;
+  line-height:1.25;
+}
+.claim{color:var(--muted);margin:2px 0 0;font-size:.95rem}
+
+.intro{
+  background:var(--tint);
+  border-bottom:1px solid var(--linie);
+  padding:26px 0;
+}
+.intro p{margin:0;max-width:62ch;color:var(--text);font-size:1.02rem}
+
+main{padding:28px 0 8px}
+
+/* ---------- Karten ---------- */
 
 .karte{
   background:var(--card);
   border:1px solid var(--linie);
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:18px;
+  border-radius:var(--radius);
+  box-shadow:var(--schatten);
+  padding:22px;
+  margin-bottom:20px;
 }
-.hinweis-karte{color:var(--akzent);font-weight:600}
+.hinweis-karte{color:var(--navy);font-weight:500;border-left:4px solid var(--akzent)}
 
-h2{font-size:1.05rem;margin:0 0 12px}
+h2{
+  font-family:var(--schrift-titel);
+  font-size:1.12rem;
+  font-weight:600;
+  color:var(--navy);
+  margin:0 0 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+h2 .nummer{
+  flex:none;
+  width:26px;height:26px;
+  border-radius:50%;
+  background:var(--akzent);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
 
-label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+/* ---------- Formulare ---------- */
+
+label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:5px}
 
 textarea,input{
   width:100%;
@@ -49,68 +127,134 @@ textarea,input{
   color:var(--text);
   background:#fff;
   border:1px solid var(--linie);
-  border-radius:12px;
-  padding:10px 12px;
+  border-radius:var(--radius-knopf);
+  padding:11px 13px;
+  transition:border-color .15s ease, box-shadow .15s ease;
 }
-textarea{min-height:120px;resize:vertical}
+textarea{min-height:132px;resize:vertical;line-height:1.6}
+textarea:hover,input:hover{border-color:#c3d2db}
 input:focus-visible,textarea:focus-visible,button:focus-visible{
   outline:2px solid var(--akzent);
   outline-offset:2px;
 }
+textarea:focus,input:focus{
+  border-color:var(--akzent);
+  box-shadow:0 0 0 3px rgba(3,150,194,.12);
+  outline:none;
+}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-.fehler{color:var(--akzent);font-size:.85rem;min-height:1.1em;display:block}
+.fehler{color:#c0392b;font-size:.84rem;min-height:1.1em;display:block;margin-top:4px}
 
-.tabelle-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--linie);text-align:right}
+/* ---------- Tabelle ---------- */
+
+.tabelle-scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border:1px solid var(--linie);
+  border-radius:var(--radius-knopf);
+}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:600px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--linie);text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead th{
-  background:var(--kopfzeile);
-  color:var(--muted);
+  background:var(--tint);
+  font-family:var(--schrift-titel);
+  color:var(--navy);
   font-weight:600;
-  border-bottom:2px solid var(--linie);
+  font-size:.85rem;
+  letter-spacing:.01em;
+  border-bottom:1px solid var(--linie);
+  white-space:nowrap;
 }
-td input{padding:6px 8px;border-radius:8px}
-td input.name{min-width:130px}
-td input.zahl{text-align:right;max-width:110px}
-tfoot td{font-weight:600}
+tbody tr:last-child td{border-bottom:1px solid var(--linie)}
+tbody tr:hover{background:#fbfdfe}
+td input{padding:7px 10px}
+td input.name{min-width:140px}
+td input.zahl{text-align:right;max-width:106px}
+tfoot td{
+  font-family:var(--schrift-titel);
+  font-weight:600;
+  color:var(--navy);
+  background:#fcfdfe;
+  border-bottom:none;
+}
+.guenstigste td{background:rgba(3,150,194,.06)}
+.guenstigste td:first-child{box-shadow:inset 3px 0 0 var(--akzent)}
+
+/* ---------- Knöpfe ---------- */
 
 .knopf{
+  font-family:var(--schrift-titel);
   min-height:44px;
-  padding:10px 16px;
-  border-radius:12px;
+  padding:11px 24px;
+  border-radius:var(--radius-knopf);
   border:1px solid var(--akzent);
   background:var(--akzent);
-  color:#fff;
-  font:inherit;
-  font-weight:600;
+  color:var(--akzent-hell);
+  font-size:.95rem;
+  font-weight:500;
   cursor:pointer;
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.knopf:hover{filter:brightness(1.06)}
-.knopf.zweit{background:#fff;color:var(--akzent)}
+.knopf:hover{background:var(--akzent-dunkel);border-color:var(--akzent-dunkel)}
+.knopf.zweit{background:#fff;color:var(--akzent-dunkel)}
+.knopf.zweit:hover{background:var(--tint);color:var(--navy);border-color:var(--akzent-dunkel)}
 .knopf.klein{
-  min-height:36px;
-  padding:4px 10px;
-  font-size:.85rem;
+  min-height:34px;
+  padding:5px 12px;
+  font-size:.83rem;
   border-color:var(--linie);
   background:#fff;
   color:var(--muted);
 }
-.knopfreihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.knopf.klein:hover:not(:disabled){border-color:var(--akzent);color:var(--akzent-dunkel);background:#fff}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+.knopfreihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 
+/* ---------- Ergebnis ---------- */
+
+.ergebnis-karte{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:rgba(255,255,255,.78);
+}
+.ergebnis-karte h2{color:#fff}
+.ergebnis-karte h2 .nummer{background:var(--akzent)}
 .ergebnis{
   display:block;
-  font-size:2rem;
-  font-weight:700;
-  color:var(--ergebnis);
-  line-height:1.2;
+  font-family:var(--schrift-titel);
+  font-size:2.3rem;
+  font-weight:600;
+  color:#fff;
+  line-height:1.15;
+  letter-spacing:-.01em;
 }
-.zwischen{color:var(--muted);font-size:.92rem;margin:8px 0 0}
-.zwischen b{color:var(--text)}
+.ergebnis-karte .zwischen{color:rgba(255,255,255,.72)}
+.ergebnis-karte .knopf.zweit{
+  background:transparent;
+  color:#fff;
+  border-color:rgba(255,255,255,.38);
+}
+.ergebnis-karte .knopf.zweit:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}
+.ergebnis-karte .fehler{color:#ffd6d0}
 
-footer{color:var(--muted);font-size:.85rem;text-align:center;margin:24px 0 20px}
+.zwischen{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+.zwischen b{color:var(--text);font-weight:500}
+
+/* ---------- Fuß ---------- */
+
+footer{
+  border-top:1px solid var(--linie);
+  margin-top:12px;
+  padding:22px 0 30px;
+  color:var(--muted);
+  font-size:.84rem;
+}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--akzent-dunkel);text-decoration:none}
+footer a:hover{text-decoration:underline}
 
 .nur-screenreader{
   position:absolute;
@@ -122,22 +266,35 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin:24px 0 20px}
   border:0;
 }
 
-@media (max-width:600px){
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width:640px){
   .grid{grid-template-columns:1fr}
-  body{padding:16px 12px 4px}
-  .ergebnis{font-size:1.6rem}
+  .wrap{padding:0 14px}
+  .titel{font-size:1.35rem}
+  .logo{height:42px}
+  .karte{padding:18px}
+  .ergebnis{font-size:1.8rem}
+  .intro{padding:20px 0}
+  .balken{font-size:.78rem}
 }
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
 
+/* ---------- Druck ---------- */
+
 @media print{
-  body{background:#fff;padding:0}
-  .knopf,.knopfreihe,.klein{display:none!important}
-  .karte{border:1px solid #bbb;break-inside:avoid}
-  .tabelle-scroll{overflow:visible}
+  body{background:#fff;font-size:11pt}
+  .balken,.knopf,.knopfreihe,.klein{display:none!important}
+  .kopf,.intro{border-bottom:1px solid #ccc;background:#fff}
+  .karte{border:1px solid #ccc;box-shadow:none;break-inside:avoid}
+  .ergebnis-karte{background:#fff;border-color:#ccc;color:#000}
+  .ergebnis-karte h2,.ergebnis{color:#000}
+  .ergebnis-karte .zwischen{color:#333}
+  .tabelle-scroll{overflow:visible;border:none}
   table{min-width:0}
+  thead th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   textarea{min-height:60px}
-  footer{margin-top:12px}
 }

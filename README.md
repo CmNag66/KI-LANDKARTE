@@ -20,6 +20,8 @@ Die Anwendung läuft vollständig im Browser. Es werden keine Daten an einen Ser
 ```
 index.html          Seitengerüst
 assets/styles.css   Gestaltung (inkl. Druck- und Mobil-Layout)
+assets/fonts.css    @font-face-Regeln
+assets/fonts/       Inter und Roboto, selbst gehostet
 assets/app.js       Berechnung, Tabelle, Export
 assets/logo.png     Synnous-Logo
 assets/favicon.svg  Favicon
@@ -50,3 +52,21 @@ Jeder Push auf `main` erzeugt ein Production-Deployment, jeder Branch eine Previ
 
 Die hinterlegten Modellpreise sind Richtwerte und ändern sich regelmäßig. Sie lassen sich in
 der Tabelle direkt anpassen; `Preise zurücksetzen` stellt die Ausgangswerte wieder her.
+
+## Design
+
+Gestaltung an [synnous.de](https://synnous.de) angelehnt — Farben und Maße wurden direkt
+von der Website übernommen:
+
+| Rolle | Wert |
+| --- | --- |
+| Überschriften | `#05173D` |
+| Kopfbalken | `#012F42` |
+| Akzent (Buttons) | `#0396C2`, Hover `#0170B9` |
+| Fläche hell | `#E9F5FA` |
+| Fließtext | `#4B4F58`, gedämpft `#69727D` |
+| Seitenhintergrund | `#F9FAFA` |
+
+Schriften: **Inter** (Überschriften, Buttons) und **Roboto** (Fließtext) — beide unter
+`assets/fonts/` selbst gehostet, damit keine Anfragen an Google-Server gehen. Nur
+Latin-Subset, zusammen rund 90 KB.
